@@ -1,0 +1,236 @@
+{
+  "formatVersion": "1",
+  "id": "distribution-conformance",
+  "name": "Distribution conformance",
+  "nodes": [
+    {
+      "id": "bernoulli",
+      "componentType": "bernoulli",
+      "componentVersion": "1",
+      "config": {"probability": 0.35},
+      "position": {"x": 0, "y": 0}
+    },
+    {
+      "id": "binomial",
+      "componentType": "binomial",
+      "componentVersion": "1",
+      "config": {"trials": 20, "probability": 0.4},
+      "position": {"x": 180, "y": 0}
+    },
+    {
+      "id": "poisson",
+      "componentType": "poisson",
+      "componentVersion": "1",
+      "config": {"lambda": 4},
+      "position": {"x": 360, "y": 0}
+    },
+    {
+      "id": "exponential",
+      "componentType": "exponential",
+      "componentVersion": "1",
+      "config": {"rate": 0.5},
+      "position": {"x": 540, "y": 0}
+    },
+    {
+      "id": "triangular",
+      "componentType": "triangular",
+      "componentVersion": "1",
+      "config": {"minimum": 1, "mode": 3, "maximum": 8},
+      "position": {"x": 720, "y": 0}
+    },
+    {
+      "id": "lognormal",
+      "componentType": "lognormal",
+      "componentVersion": "1",
+      "config": {"mu": 0, "sigma": 0.5},
+      "position": {"x": 900, "y": 0}
+    },
+    {
+      "id": "empirical",
+      "componentType": "empirical",
+      "componentVersion": "1",
+      "config": {"observations": [-2.5, 1, 7, 12]},
+      "position": {"x": 1080, "y": 0}
+    },
+    {
+      "id": "bootstrap",
+      "componentType": "bootstrap",
+      "componentVersion": "1",
+      "config": {"observations": [1, 2, 3, 4], "statistic": "mean", "resamples": 1000, "confidence": 95},
+      "position": {"x": 1170, "y": 0}
+    },
+    {
+      "id": "correlated",
+      "componentType": "correlatedNormal",
+      "componentVersion": "1",
+      "config": {"correlation": "assets", "means": [10, 20], "stddevs": [2, 5]},
+      "position": {"x": 1260, "y": 0}
+    },
+    {
+      "id": "measureBernoulli",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 720, "y": 0}
+    },
+    {
+      "id": "measureBinomial",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 900, "y": 0}
+    },
+    {
+      "id": "measurePoisson",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 1080, "y": 0}
+    },
+    {
+      "id": "measureExponential",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 1260, "y": 0}
+    },
+    {
+      "id": "measureTriangular",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 1440, "y": 0}
+    },
+    {
+      "id": "measureLognormal",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 1620, "y": 0}
+    },
+    {
+      "id": "measureEmpirical",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 1800, "y": 0}
+    },
+    {
+      "id": "measureBootstrapEstimate",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 1890, "y": 0}
+    },
+    {
+      "id": "measureBootstrapLower",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 1980, "y": 0}
+    },
+    {
+      "id": "measureBootstrapUpper",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 2070, "y": 0}
+    },
+    {
+      "id": "measureEquity",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 1980, "y": 0}
+    },
+    {
+      "id": "measureRates",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 2160, "y": 0}
+    }
+  ],
+  "connections": [
+    {
+      "id": "bernoulli-to-measure",
+      "source": {"nodeId": "bernoulli", "port": "value"},
+      "target": {"nodeId": "measureBernoulli", "port": "value"}
+    },
+    {
+      "id": "binomial-to-measure",
+      "source": {"nodeId": "binomial", "port": "value"},
+      "target": {"nodeId": "measureBinomial", "port": "value"}
+    },
+    {
+      "id": "poisson-to-measure",
+      "source": {"nodeId": "poisson", "port": "value"},
+      "target": {"nodeId": "measurePoisson", "port": "value"}
+    },
+    {
+      "id": "exponential-to-measure",
+      "source": {"nodeId": "exponential", "port": "value"},
+      "target": {"nodeId": "measureExponential", "port": "value"}
+    },
+    {
+      "id": "triangular-to-measure",
+      "source": {"nodeId": "triangular", "port": "value"},
+      "target": {"nodeId": "measureTriangular", "port": "value"}
+    },
+    {
+      "id": "lognormal-to-measure",
+      "source": {"nodeId": "lognormal", "port": "value"},
+      "target": {"nodeId": "measureLognormal", "port": "value"}
+    },
+    {
+      "id": "empirical-to-measure",
+      "source": {"nodeId": "empirical", "port": "value"},
+      "target": {"nodeId": "measureEmpirical", "port": "value"}
+    },
+    {
+      "id": "bootstrap-estimate-to-measure",
+      "source": {"nodeId": "bootstrap", "port": "value"},
+      "target": {"nodeId": "measureBootstrapEstimate", "port": "value"},
+      "selector": "#/estimate"
+    },
+    {
+      "id": "bootstrap-lower-to-measure",
+      "source": {"nodeId": "bootstrap", "port": "value"},
+      "target": {"nodeId": "measureBootstrapLower", "port": "value"},
+      "selector": "#/lower"
+    },
+    {
+      "id": "bootstrap-upper-to-measure",
+      "source": {"nodeId": "bootstrap", "port": "value"},
+      "target": {"nodeId": "measureBootstrapUpper", "port": "value"},
+      "selector": "#/upper"
+    },
+    {
+      "id": "correlated-equity-to-measure",
+      "source": {"nodeId": "correlated", "port": "value"},
+      "target": {"nodeId": "measureEquity", "port": "value"},
+      "selector": "#/equity"
+    },
+    {
+      "id": "correlated-rates-to-measure",
+      "source": {"nodeId": "correlated", "port": "value"},
+      "target": {"nodeId": "measureRates", "port": "value"},
+      "selector": "#/rates"
+    }
+  ],
+  "experiment": {
+    "seed": "314159",
+    "replications": 64,
+    "percentiles": [10, 50, 90],
+    "maxSamples": 32,
+    "outputs": ["measureBernoulli/value", "measureBinomial/value", "measurePoisson/value", "measureExponential/value", "measureTriangular/value", "measureLognormal/value", "measureEmpirical/value", "measureBootstrapEstimate/value", "measureBootstrapLower/value", "measureBootstrapUpper/value", "measureEquity/value", "measureRates/value"]
+  },
+  "correlations": [
+    {
+      "name": "assets",
+      "version": "1",
+      "inputs": ["equity", "rates"],
+      "matrix": [[1, 0.75], [0.75, 1]]
+    }
+  ]
+}

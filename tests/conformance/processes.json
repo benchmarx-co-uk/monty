@@ -1,0 +1,44 @@
+{
+  "formatVersion": "1",
+  "id": "process-conformance",
+  "name": "Random walk and geometric Brownian conformance",
+  "nodes": [
+    {
+      "id": "walk",
+      "componentType": "randomWalk",
+      "componentVersion": "1",
+      "config": {"initial": 10, "drift": 0.25, "volatility": 0.5},
+      "position": {"x": 0, "y": 0}
+    },
+    {
+      "id": "gbm",
+      "componentType": "geometricBrownian",
+      "componentVersion": "1",
+      "config": {"initial": 100, "drift": 0.08, "volatility": 0.2},
+      "position": {"x": 180, "y": 0}
+    },
+    {
+      "id": "ou",
+      "componentType": "meanReverting",
+      "componentVersion": "1",
+      "config": {"initial": 5, "speed": 0.8, "longRun": 10, "volatility": 0.3},
+      "position": {"x": 360, "y": 0}
+    }
+  ],
+  "connections": [],
+  "experiment": {
+    "seed": "271828",
+    "replications": 4,
+    "decimalPlaces": 3,
+    "outputs": []
+  },
+  "timeSeries": {
+    "version": "1",
+    "start": 0,
+    "step": 0.25,
+    "horizon": 1,
+    "unit": "years",
+    "maxPaths": 4,
+    "maxPoints": 5
+  }
+}

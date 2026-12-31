@@ -1,0 +1,46 @@
+{
+  "formatVersion": "1",
+  "id": "inventory-stockout-example",
+  "name": "Inventory Stockout Risk",
+  "nodes": [
+    {
+      "id": "inventory",
+      "componentType": "inventory",
+      "componentVersion": "1",
+      "config": {
+        "initialStock": 20,
+        "leadTime": 2,
+        "reorderPoint": 15,
+        "orderQuantity": 20,
+        "demand": {
+          "type": "poisson",
+          "lambda": 4
+        },
+        "reorderPolicy": "continuous"
+      },
+      "position": {
+        "x": 320,
+        "y": 220
+      }
+    }
+  ],
+  "connections": [],
+  "experiment": {
+    "seed": "72072",
+    "replications": 1000,
+    "outputs": [
+      "inventory/endingStock",
+      "inventory/stockout",
+      "inventory/stockoutProbability"
+    ]
+  },
+  "timeSeries": {
+    "version": "1",
+    "start": 0,
+    "step": 1,
+    "horizon": 12,
+    "unit": "period",
+    "maxPaths": 100,
+    "maxPoints": 13
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "formatVersion": "1",
+  "id": "trajectories-example",
+  "name": "Simulated Trajectories",
+  "nodes": [
+    {
+      "id": "walk",
+      "componentType": "randomWalk",
+      "componentVersion": "1",
+      "config": { "initial": 100, "drift": -1.5, "volatility": 4 },
+      "position": { "x": 320, "y": 220 }
+    }
+  ],
+  "connections": [],
+  "experiment": {
+    "seed": "42084",
+    "replications": 200,
+    "outputs": ["walk/value"]
+  },
+  "timeSeries": {
+    "version": "1",
+    "start": 0,
+    "step": 1,
+    "horizon": 30,
+    "unit": "days",
+    "maxPaths": 100,
+    "maxPoints": 31
+  }
+}

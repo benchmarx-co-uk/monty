@@ -1,0 +1,52 @@
+{
+  "formatVersion": "1",
+  "id": "paired-sweep-conformance",
+  "name": "Paired Sweep Conformance",
+  "nodes": [
+    {
+      "id": "random",
+      "componentType": "uniform",
+      "componentVersion": "1",
+      "config": {"minimum": 0, "maximum": 10},
+      "position": {"x": 100, "y": 100}
+    },
+    {
+      "id": "measure",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 300, "y": 100}
+    }
+  ],
+  "connections": [
+    {
+      "id": "random-to-measure",
+      "source": {"nodeId": "random", "port": "value"},
+      "target": {"nodeId": "measure", "port": "value"}
+    }
+  ],
+  "experiment": {
+    "seed": "12345",
+    "replications": 64,
+    "outputs": ["measure/value"],
+    "percentiles": [50],
+    "maxSamples": 64,
+    "sweep": {
+      "commonRandom": true,
+      "parameters": [
+        {
+          "name": "minimum",
+          "nodeId": "random",
+          "path": "#/minimum",
+          "values": [0, 10]
+        },
+        {
+          "name": "maximum",
+          "nodeId": "random",
+          "path": "#/maximum",
+          "values": [10, 20]
+        }
+      ]
+    }
+  }
+}

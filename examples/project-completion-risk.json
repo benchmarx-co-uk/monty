@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1",
+  "id": "project-completion-risk",
+  "name": "Project Completion Risk",
+  "nodes": [
+    {
+      "id": "taskA",
+      "componentType": "triangular",
+      "componentVersion": "1",
+      "config": {"minimum": 4, "mode": 4, "maximum": 4},
+      "position": {"x": 40, "y": 40}
+    },
+    {
+      "id": "taskB",
+      "componentType": "triangular",
+      "componentVersion": "1",
+      "config": {"minimum": 3, "mode": 5, "maximum": 7},
+      "position": {"x": 40, "y": 220}
+    },
+    {
+      "id": "taskC",
+      "componentType": "triangular",
+      "componentVersion": "1",
+      "config": {"minimum": 2, "mode": 4, "maximum": 6},
+      "position": {"x": 40, "y": 400}
+    },
+    {
+      "id": "tasksAB",
+      "componentType": "add",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 260, "y": 130}
+    },
+    {
+      "id": "completion",
+      "componentType": "add",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 480, "y": 220}
+    },
+    {
+      "id": "measure",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 700, "y": 220}
+    }
+  ],
+  "connections": [
+    {
+      "id": "task-a-to-ab",
+      "source": {"nodeId": "taskA", "port": "value"},
+      "target": {"nodeId": "tasksAB", "port": "left"}
+    },
+    {
+      "id": "task-b-to-ab",
+      "source": {"nodeId": "taskB", "port": "value"},
+      "target": {"nodeId": "tasksAB", "port": "right"}
+    },
+    {
+      "id": "tasks-ab-to-completion",
+      "source": {"nodeId": "tasksAB", "port": "value"},
+      "target": {"nodeId": "completion", "port": "left"}
+    },
+    {
+      "id": "task-c-to-completion",
+      "source": {"nodeId": "taskC", "port": "value"},
+      "target": {"nodeId": "completion", "port": "right"}
+    },
+    {
+      "id": "completion-to-measure",
+      "source": {"nodeId": "completion", "port": "value"},
+      "target": {"nodeId": "measure", "port": "value"}
+    }
+  ],
+  "experiment": {
+    "seed": "314159265",
+    "replications": 100,
+    "timeUnit": "days",
+    "outputs": ["measure/value"],
+    "thresholds": [
+      {
+        "output": "measure/value",
+        "value": 12,
+        "comparison": "greater-than"
+      }
+    ]
+  }
+}

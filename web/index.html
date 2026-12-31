@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-wds-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIMIC Visual Modelling Workbench</title>
+  <link rel="stylesheet" href="./wds/wds.css">
+  <link rel="stylesheet" href="./css/app.css?v=display-precision-1">
+</head>
+<body>
+  <header class="app-header">
+    <h1>MIMIC</h1>
+    <div class="app-actions">
+      <button type="button" data-reset-view>Reset view</button>
+      <button type="button" data-delete-node>Delete selected</button>
+      <button type="button" data-import-model>Import JSON</button>
+      <button type="button" data-export-model>Export JSON</button>
+      <button type="button" data-run-model>Run</button>
+      <button type="button" data-cancel-run disabled>Cancel</button>
+      <input type="file" data-model-file accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="app-shell" data-editor>
+    <aside class="component-palette" aria-label="Component palette">
+      <h2>Components</h2>
+      <p class="wds-palette-hint">Click or drag onto the canvas</p>
+      <section aria-labelledby="palette-numerical-basics" data-palette-category="numerical-basics">
+        <h3 id="palette-numerical-basics">Numerical Basics</h3>
+        <div class="wds-palette-grid">
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="constant" title="Fixed numeric value"><wds-icon name="check-circle" size="22"></wds-icon><span>Constant</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="uniform" title="Uniformly distributed value"><wds-icon name="grip-vertical" size="22"></wds-icon><span>Uniform</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="add" title="Add two values"><wds-icon name="plus" size="22"></wds-icon><span>Add</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="multiply" title="Multiply two values"><wds-icon name="close" size="22"></wds-icon><span>Multiply</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="compare" title="Compare two values"><wds-icon name="arrow-up-right" size="22"></wds-icon><span>Compare</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="conditional" title="Select a value based on a condition"><wds-icon name="filter" size="22"></wds-icon><span>Conditional</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="measure" title="Record a value"><wds-icon name="eye" size="22"></wds-icon><span>Measure</span></button>
+        </div>
+      </section>
+      <section aria-labelledby="palette-distributions" data-palette-category="probability-distributions">
+        <h3 id="palette-distributions">Probability Distributions</h3>
+        <div class="wds-palette-grid">
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="normal" title="Normally distributed value"><wds-icon name="bell" size="22"></wds-icon><span>Normal</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="correlatedNormal" title="Correlated multivariate normal draw"><wds-icon name="refresh" size="22"></wds-icon><span>Correlated Normal</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="bernoulli" title="Bernoulli probability trial"><wds-icon name="check-circle" size="22"></wds-icon><span>Bernoulli</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="binomial" title="Binomial count"><wds-icon name="refresh" size="22"></wds-icon><span>Binomial</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="poisson" title="Poisson count"><wds-icon name="refresh" size="22"></wds-icon><span>Poisson</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="exponential" title="Exponential waiting time"><wds-icon name="bell" size="22"></wds-icon><span>Exponential</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="triangular" title="Triangular expert estimate"><wds-icon name="grip-vertical" size="22"></wds-icon><span>Triangular</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="lognormal" title="Positive lognormal quantity"><wds-icon name="bell" size="22"></wds-icon><span>Lognormal</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="empirical" title="Sample a bounded empirical dataset"><wds-icon name="grip-vertical" size="22"></wds-icon><span>Empirical</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="bootstrap" title="Bootstrap a mean or median statistic"><wds-icon name="refresh" size="22"></wds-icon><span>Bootstrap</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="powerAnalysis" title="Estimate power for a one-proportion z-test"><wds-icon name="refresh" size="22"></wds-icon><span>Statistical Power</span></button>
+        </div>
+      </section>
+      <section aria-labelledby="palette-processes" data-palette-category="stochastic-processes">
+        <h3 id="palette-processes">Stochastic Processes</h3>
+        <div class="wds-palette-grid">
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="randomWalk" title="Arithmetic random-walk path"><wds-icon name="arrow-up-right" size="22"></wds-icon><span>Random Walk</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="geometricBrownian" title="Geometric Brownian path"><wds-icon name="bell" size="22"></wds-icon><span>Geometric Brownian</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="meanReverting" title="Mean-reverting path"><wds-icon name="filter" size="22"></wds-icon><span>Mean Reverting</span></button>
+        </div>
+      </section>
+      <section aria-labelledby="palette-finance" data-palette-category="quantitative-finance">
+        <h3 id="palette-finance">Quantitative Finance</h3>
+        <div class="wds-palette-grid">
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="portfolio" title="Correlated portfolio value and path"><wds-icon name="copy" size="22"></wds-icon><span>Portfolio</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="discountedCashFlow" title="Present value of dated cash flows"><wds-icon name="arrow-down-right" size="22"></wds-icon><span>Discounted Cash Flow</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="europeanOption" title="Discounted European option payoff"><wds-icon name="arrow-up-right" size="22"></wds-icon><span>European Option</span></button>
+        </div>
+      </section>
+      <section aria-labelledby="palette-business" data-palette-category="business-and-operations">
+        <h3 id="palette-business">Business and Operations</h3>
+        <div class="wds-palette-grid">
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="inventory" title="Inventory balance and stockout risk"><wds-icon name="menu" size="22"></wds-icon><span>Inventory</span></button>
+        </div>
+      </section>
+      <section aria-labelledby="palette-events" class="wds-palette-events" data-palette-category="discrete-event-modeling">
+        <h3 id="palette-events">Discrete Event Modeling</h3>
+        <div class="wds-palette-grid">
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="arrivalSource" title="Generate customer arrivals"><wds-icon name="user" size="22"></wds-icon><span>Arrival source</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="queue" title="Queue arriving entities"><wds-icon name="menu" size="22"></wds-icon><span>Queue</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="service" title="Service queued entities"><wds-icon name="settings" size="22"></wds-icon><span>Service</span></button>
+          <button type="button" class="wds-btn wds-btn--ghost wds-palette-item" draggable="true" data-component-type="resourcePool" title="Provide available resources"><wds-icon name="copy" size="22"></wds-icon><span>Resource pool</span></button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="editor-pane">
+      <div class="editor-canvas" data-editor-canvas aria-label="Graph canvas">
+        <div class="editor-world" data-editor-world>
+          <svg class="edge-layer" data-edge-layer width="2000" height="2000" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <wds-accordion class="wds-results-panel">
+        <wds-accordion-item heading="Results" data-results-panel>
+          <div class="wds-results-actions">
+            <button type="button" class="wds-btn wds-btn--secondary wds-btn--sm" data-download-results-json>Download JSON</button>
+            <button type="button" class="wds-btn wds-btn--secondary wds-btn--sm" data-download-results-csv>Download CSV</button>
+          </div>
+          <div data-results><p>Run the model to show statistics.</p></div>
+        </wds-accordion-item>
+      </wds-accordion>
+      <p class="editor-status" data-editor-status role="status" aria-live="polite">Select a component to add it to the canvas.</p>
+    </section>
+
+    <aside class="node-inspector" data-inspector aria-label="Node inspector">
+      <div data-node-properties><p>Select a node to edit its typed config.</p></div>
+      <div data-connection-inspector><p>Select a connection to inspect it.</p></div>
+      <label class="inspector-field">Seed
+        <input type="text" inputmode="numeric" data-experiment-seed value="123456789">
+      </label>
+      <label class="inspector-field">Replications
+        <input type="number" min="1" max="1000000" data-experiment-replications value="1000">
+      </label>
+      <label class="inspector-field">Time unit (optional)
+        <input type="text" data-experiment-time-unit placeholder="time units">
+      </label>
+      <wds-accordion>
+        <wds-accordion-item heading="Time-series grid" data-time-series-panel>
+          <label class="wds-checkbox"><input type="checkbox" data-time-series-enabled> Enable time-series grid</label>
+          <div data-time-series-fields hidden>
+            <label class="inspector-field">Start
+              <input class="wds-input" type="number" step="any" data-time-series-start>
+            </label>
+            <label class="inspector-field">Step
+              <input class="wds-input" type="number" min="0" step="any" data-time-series-step>
+            </label>
+            <label class="inspector-field">Horizon
+              <input class="wds-input" type="number" step="any" data-time-series-horizon>
+            </label>
+            <label class="inspector-field">Grid unit
+              <input class="wds-input" type="text" maxlength="32" data-time-series-unit>
+            </label>
+            <label class="inspector-field">Maximum retained paths
+              <input class="wds-input" type="number" min="1" max="10000" step="1" data-time-series-max-paths>
+            </label>
+            <label class="inspector-field">Maximum grid points
+              <input class="wds-input" type="number" min="1" max="10000" step="1" data-time-series-max-points>
+            </label>
+            <p class="wds-hint">Maximum grid points must cover every point from start through horizon.</p>
+          </div>
+        </wds-accordion-item>
+      </wds-accordion>
+      <label class="inspector-field">Simulation decimal places (optional)
+        <input class="wds-input" type="number" min="0" max="12" step="1" data-experiment-decimal-places placeholder="Use application default">
+      </label>
+      <label class="inspector-field">Application default decimal places
+        <input class="wds-input" type="number" min="0" max="12" step="1" data-default-decimal-places>
+      </label>
+      <div data-model-inspector></div>
+      <p class="runtime-status" data-runtime-status role="status" aria-live="polite">Ready.</p>
+      <progress data-runtime-progress value="0" max="1" hidden></progress>
+    </aside>
+  </main>
+
+  <wds-drawer heading="Node and schemas" side="right" size="lg" data-schema-viewer>
+    <div data-schema-content></div>
+  </wds-drawer>
+  <wds-drawer heading="Model structure" side="right" size="lg" data-model-viewer>
+    <div data-model-content></div>
+  </wds-drawer>
+  <wds-drawer heading="Graph connection" side="right" size="lg" data-connection-viewer>
+    <div data-connection-content></div>
+  </wds-drawer>
+
+  <script type="module" src="./wds/wds.js"></script>
+  <script type="module" src="./js/theme.mjs?v=workbench-theme-2"></script>
+  <script type="module" src="./js/main.js?v=time-grid-1"></script>
+</body>
+</html>

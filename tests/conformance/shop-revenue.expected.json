@@ -1,0 +1,9 @@
+{
+  "count": 1000,
+  "output": "measurement/value",
+  "mean": 2494.1079639297864,
+  "variance": 139179.0402468645,
+  "min": 1114.2423616397798,
+  "max": 3745.0192203470097,
+  "histogramBins": 20
+}

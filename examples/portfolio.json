@@ -1,0 +1,51 @@
+{
+  "formatVersion": "1",
+  "id": "portfolio-example",
+  "name": "Correlated Portfolio",
+  "nodes": [
+    {
+      "id": "portfolio",
+      "componentType": "portfolio",
+      "componentVersion": "1",
+      "config": {
+        "correlation": "assets",
+        "initialValue": 1000,
+        "weights": [0.5, 0.5],
+        "initials": [100, 50],
+        "drifts": [0.6931471805599453, 0],
+        "volatilities": [0, 0],
+        "rebalance": "constant"
+      },
+      "position": {"x": 0, "y": 0}
+    }
+  ],
+  "connections": [],
+  "experiment": {
+    "seed": "271828",
+    "replications": 4,
+    "outputs": ["portfolio/value", "portfolio/path", "portfolio/drawdown", "portfolio/loss"],
+    "valueAtRisk": [
+      {"output": "portfolio/loss", "confidence": 95, "horizon": 2}
+    ],
+    "expectedShortfall": [
+      {"output":"portfolio/loss","confidence":95,"horizon":2}
+    ]
+  },
+  "correlations": [
+    {
+      "name": "assets",
+      "version": "1",
+      "inputs": ["equity", "cash"],
+      "matrix": [[1, 0], [0, 1]]
+    }
+  ],
+  "timeSeries": {
+    "version": "1",
+    "start": 0,
+    "step": 1,
+    "horizon": 2,
+    "unit": "years",
+    "maxPaths": 4,
+    "maxPoints": 3
+  }
+}

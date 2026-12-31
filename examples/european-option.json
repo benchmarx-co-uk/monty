@@ -1,0 +1,45 @@
+{
+  "formatVersion": "1",
+  "id": "european-option-example",
+  "name": "European Call and Put",
+  "nodes": [
+    {
+      "id": "call",
+      "componentType": "europeanOption",
+      "componentVersion": "1",
+      "config": {
+        "optionType": "call",
+        "spot": 100,
+        "strike": 100,
+        "maturity": 1,
+        "riskFreeRate": 0.05,
+        "dividendYield": 0,
+        "volatility": 0.2,
+        "compounding": "continuous"
+      },
+      "position": {"x": 0, "y": 0}
+    },
+    {
+      "id": "put",
+      "componentType": "europeanOption",
+      "componentVersion": "1",
+      "config": {
+        "optionType": "put",
+        "spot": 100,
+        "strike": 100,
+        "maturity": 1,
+        "riskFreeRate": 0.05,
+        "dividendYield": 0,
+        "volatility": 0.2,
+        "compounding": "continuous"
+      },
+      "position": {"x": 220, "y": 0}
+    }
+  ],
+  "connections": [],
+  "experiment": {
+    "seed": "12345",
+    "replications": 10000,
+    "outputs": ["call/value", "put/value"]
+  }
+}

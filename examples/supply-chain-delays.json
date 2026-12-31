@@ -1,0 +1,38 @@
+{
+  "formatVersion": "1",
+  "id": "supply-chain-delays",
+  "name": "Supply Chain Delays",
+  "nodes": [
+    {"id":"orders","componentType":"arrivalSource","componentVersion":"1","config":{"count":20,"interval":2},"position":{"x":40,"y":100}},
+    {"id":"supplierQueue","componentType":"queue","componentVersion":"1","config":{"capacity":20},"position":{"x":220,"y":100}},
+    {"id":"supplierPool","componentType":"resourcePool","componentVersion":"1","config":{"capacity":2},"position":{"x":400,"y":100}},
+    {"id":"supplierStage","componentType":"service","componentVersion":"1","config":{"durationDistribution":"poisson","lambda":4},"position":{"x":580,"y":100}},
+    {"id":"factoryQueue","componentType":"queue","componentVersion":"1","config":{"capacity":20},"position":{"x":760,"y":100}},
+    {"id":"factoryPool","componentType":"resourcePool","componentVersion":"1","config":{"capacity":2},"position":{"x":940,"y":100}},
+    {"id":"factoryStage","componentType":"service","componentVersion":"1","config":{"duration":6},"position":{"x":1120,"y":100}},
+    {"id":"deliveryQueue","componentType":"queue","componentVersion":"1","config":{"capacity":20},"position":{"x":1300,"y":100}},
+    {"id":"deliveryPool","componentType":"resourcePool","componentVersion":"1","config":{"capacity":2},"position":{"x":1480,"y":100}},
+    {"id":"deliveryStage","componentType":"service","componentVersion":"1","config":{"durationDistribution":"exponential","rate":0.25},"position":{"x":1660,"y":100}}
+  ],
+  "connections": [
+    {"id":"orders-to-supplier","source":{"nodeId":"orders","port":"entity"},"target":{"nodeId":"supplierQueue","port":"entity"}},
+    {"id":"supplier-queue-to-pool","source":{"nodeId":"supplierQueue","port":"entity"},"target":{"nodeId":"supplierPool","port":"acquire"}},
+    {"id":"supplier-acquired-to-stage","source":{"nodeId":"supplierPool","port":"acquired"},"target":{"nodeId":"supplierStage","port":"entity"}},
+    {"id":"supplier-stage-to-release","source":{"nodeId":"supplierStage","port":"completed"},"target":{"nodeId":"supplierPool","port":"release"}},
+    {"id":"supplier-stage-to-factory","source":{"nodeId":"supplierStage","port":"completed"},"target":{"nodeId":"factoryQueue","port":"entity"}},
+    {"id":"factory-queue-to-pool","source":{"nodeId":"factoryQueue","port":"entity"},"target":{"nodeId":"factoryPool","port":"acquire"}},
+    {"id":"factory-acquired-to-stage","source":{"nodeId":"factoryPool","port":"acquired"},"target":{"nodeId":"factoryStage","port":"entity"}},
+    {"id":"factory-stage-to-release","source":{"nodeId":"factoryStage","port":"completed"},"target":{"nodeId":"factoryPool","port":"release"}},
+    {"id":"factory-stage-to-delivery","source":{"nodeId":"factoryStage","port":"completed"},"target":{"nodeId":"deliveryQueue","port":"entity"}},
+    {"id":"delivery-queue-to-pool","source":{"nodeId":"deliveryQueue","port":"entity"},"target":{"nodeId":"deliveryPool","port":"acquire"}},
+    {"id":"delivery-acquired-to-stage","source":{"nodeId":"deliveryPool","port":"acquired"},"target":{"nodeId":"deliveryStage","port":"entity"}},
+    {"id":"delivery-stage-to-release","source":{"nodeId":"deliveryStage","port":"completed"},"target":{"nodeId":"deliveryPool","port":"release"}}
+  ],
+  "experiment": {
+    "seed": "246813579",
+    "replications": 100,
+    "timeUnit": "days",
+    "deadline": 45,
+    "outputs": []
+  }
+}

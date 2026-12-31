@@ -1,0 +1,58 @@
+{
+  "formatVersion": "1",
+  "id": "sampling-distribution",
+  "name": "Sampling Distribution",
+  "nodes": [
+    {
+      "id": "population",
+      "componentType": "binomial",
+      "componentVersion": "1",
+      "config": {"trials": 30, "probability": 0.5},
+      "position": {"x": 40, "y": 220}
+    },
+    {
+      "id": "scale",
+      "componentType": "constant",
+      "componentVersion": "1",
+      "config": {"value": 0.03333333333333333},
+      "position": {"x": 40, "y": 400}
+    },
+    {
+      "id": "sample-proportion",
+      "componentType": "multiply",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 260, "y": 300}
+    },
+    {
+      "id": "measure",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 480, "y": 300}
+    }
+  ],
+  "connections": [
+    {
+      "id": "population-to-proportion",
+      "source": {"nodeId": "population", "port": "value"},
+      "target": {"nodeId": "sample-proportion", "port": "left"}
+    },
+    {
+      "id": "scale-to-proportion",
+      "source": {"nodeId": "scale", "port": "value"},
+      "target": {"nodeId": "sample-proportion", "port": "right"}
+    },
+    {
+      "id": "proportion-to-measure",
+      "source": {"nodeId": "sample-proportion", "port": "value"},
+      "target": {"nodeId": "measure", "port": "value"}
+    }
+  ],
+  "experiment": {
+    "seed": "314159265",
+    "replications": 1000,
+    "outputs": ["measure/value"],
+    "percentiles": [25, 50, 75, 95]
+  }
+}

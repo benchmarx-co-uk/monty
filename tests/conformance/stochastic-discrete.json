@@ -1,0 +1,48 @@
+{
+  "formatVersion": "1",
+  "id": "stochastic-discrete",
+  "name": "Stochastic Discrete Conformance",
+  "nodes": [
+    {
+      "id": "arrivals",
+      "componentType": "arrivalSource",
+      "componentVersion": "1",
+      "config": {
+        "count": 4,
+        "distribution": {"type": "exponential", "rate": 0.5}
+      }
+    },
+    {
+      "id": "queue",
+      "componentType": "queue",
+      "componentVersion": "1",
+      "config": {"capacity": 10}
+    },
+    {
+      "id": "pool",
+      "componentType": "resourcePool",
+      "componentVersion": "1",
+      "config": {"capacity": 1}
+    },
+    {
+      "id": "service",
+      "componentType": "service",
+      "componentVersion": "1",
+      "config": {
+        "duration": {"type": "poisson", "lambda": 2}
+      }
+    }
+  ],
+  "connections": [
+    {"id": "arrivals-to-queue", "source": {"nodeId": "arrivals", "port": "entity"}, "target": {"nodeId": "queue", "port": "entity"}},
+    {"id": "queue-to-pool", "source": {"nodeId": "queue", "port": "entity"}, "target": {"nodeId": "pool", "port": "acquire"}},
+    {"id": "pool-to-service", "source": {"nodeId": "pool", "port": "acquired"}, "target": {"nodeId": "service", "port": "entity"}},
+    {"id": "service-to-pool", "source": {"nodeId": "service", "port": "completed"}, "target": {"nodeId": "pool", "port": "release"}}
+  ],
+  "experiment": {
+    "seed": "123456789",
+    "replications": 3,
+    "timeUnit": "minutes",
+    "outputs": []
+  }
+}

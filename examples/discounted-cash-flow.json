@@ -1,0 +1,25 @@
+{
+  "formatVersion": "1",
+  "id": "discounted-cash-flow-example",
+  "name": "Discounted Cash Flow",
+  "nodes": [
+    {
+      "id": "dcf",
+      "componentType": "discountedCashFlow",
+      "componentVersion": "1",
+      "config": {
+        "times": [0, 1, 2],
+        "amounts": [-1000, 600, 600],
+        "discountRate": 0.10,
+        "compounding": "annual"
+      },
+      "position": {"x": 0, "y": 0}
+    }
+  ],
+  "connections": [],
+  "experiment": {
+    "seed": "271828",
+    "replications": 1,
+    "outputs": ["dcf/value"]
+  }
+}

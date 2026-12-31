@@ -1,0 +1,60 @@
+{
+  "formatVersion": "1",
+  "id": "hypothesis-test-behavior",
+  "name": "Hypothesis Test Behavior",
+  "nodes": [
+    {
+      "id": "power",
+      "componentType": "powerAnalysis",
+      "componentVersion": "1",
+      "config": {
+        "test": "one-proportion-z",
+        "nullProbability": 0.5,
+        "alternativeProbability": 0.5,
+        "sampleSize": 100,
+        "significance": 0.05,
+        "sides": "two-sided"
+      },
+      "position": {"x": 40, "y": 220}
+    },
+    {
+      "id": "measure",
+      "componentType": "measure",
+      "componentVersion": "1",
+      "config": {},
+      "position": {"x": 260, "y": 220}
+    }
+  ],
+  "connections": [
+    {
+      "id": "power-to-measure",
+      "source": {"nodeId": "power", "port": "value"},
+      "target": {"nodeId": "measure", "port": "value"},
+      "selector": "#/reject"
+    }
+  ],
+  "experiment": {
+    "seed": "314159265",
+    "replications": 2000,
+    "outputs": ["measure/value"],
+    "sweep": {
+      "parameters": [
+        {
+          "name": "alternativeProbability",
+          "nodeId": "power",
+          "path": "#/alternativeProbability",
+          "values": [0.5, 0.6, 0.8]
+        }
+      ],
+      "commonRandom": true
+    },
+    "thresholds": [
+      {
+        "output": "measure/value",
+        "value": 1,
+        "comparison": "greater-than-or-equal"
+      }
+    ],
+    "percentiles": [25, 50, 75, 95]
+  }
+}
